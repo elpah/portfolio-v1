@@ -38,7 +38,7 @@ export default function Aboutpage() {
               <div className={styles.marker} aria-hidden="true" />
               <dt>Education</dt>
               <dd>BSc Computer Engineering, KhNURE (2022)</dd>
-              <dd>Software Engineering, 42 Wolfsburg (2026)</dd>
+              <dd>Software Engineering, 42 Wolfsburg (2024–2026)</dd>
               <dd>Full-Stack JavaScript Developer, SALT Amsterdam (2023)</dd>
             </div>
             <div className={styles.fact}>
@@ -81,11 +81,6 @@ export default function Aboutpage() {
             </Reveal>
           ))}
         </div>
-        <img
-          className={styles.skills_image}
-          src="/images/skills.webp"
-          alt="skills-image"
-        />
       </section>
     </section>
   );

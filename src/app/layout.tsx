@@ -17,12 +17,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link
-          rel="icon"
-          href="/images/icon2.png"
-          type="image/<generated>"
-          sizes="<generated>"
-        />
         <meta name="freelancehunt" content="260e3d318cb63a8" />
       </head>
 

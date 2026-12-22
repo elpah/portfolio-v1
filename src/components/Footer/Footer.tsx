@@ -9,10 +9,10 @@ export default function Footer() {
     <div className={styles.footer_cover}>
       <footer className={styles.container}>
         <div className={styles.socials}>
-          <Link href="https://github.com/elpah" target="_blank">
+          <Link href="https://github.com/elpah" target="_blank" aria-label="GitHub">
             <FaGithub className={styles.socials_image} />
           </Link>
-          <Link href="https://www.linkedin.com/in/elpachris/" target="_blank">
+          <Link href="https://www.linkedin.com/in/elpachris/" target="_blank" aria-label="LinkedIn">
             <FaLinkedin className={styles.socials_image} />
           </Link>
         </div>

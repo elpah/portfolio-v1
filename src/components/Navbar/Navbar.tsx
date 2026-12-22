@@ -158,9 +158,9 @@ export default function Navbar() {
             src="/images/logo_icon.png"
             alt=""
           />
-          <h2 style={myfont.style} className={styles.logo_container_name}>
+          <span style={myfont.style} className={styles.logo_container_name}>
             EL-PACHRIS
-          </h2>
+          </span>
         </a>
 
         <div className={styles.desktop_actions}>

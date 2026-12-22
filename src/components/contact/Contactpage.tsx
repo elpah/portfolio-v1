@@ -35,7 +35,7 @@ export default function Contactpage() {
       cardLink: "mailto:obengelpachris@gmail.com",
     },
     {
-      cardName: "Github",
+      cardName: "GitHub",
       cardText: "@elpah",
       cardIcon: <FaGithub className={styles.CardIcon} />,
       cardLink: "https://github.com/elpah",
@@ -64,7 +64,6 @@ export default function Contactpage() {
 
         <div className={styles.container}>
           <Reveal className={styles.contact_info_container} delay={70}>
-            <h2 className={styles.contact_info_header}>Contact Information</h2>
             <p className={styles.contact_info_paragraph}>
               Open to full-time roles and freelance projects. Send me a message
               or reach me on LinkedIn.
