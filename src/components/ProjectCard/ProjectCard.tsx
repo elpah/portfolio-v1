@@ -1,7 +1,6 @@
 import React from "react";
-import Image from "next/image";
 import styles from "./project-card.module.scss";
-import { FaExternalLinkAlt } from "react-icons/fa";
+import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 
 type ProjectCardProps = {
   projectName: string;
@@ -10,6 +9,7 @@ type ProjectCardProps = {
   liveLink?: string;
   githubLink?: string;
   toolsUsed: { tool_img?: string; tool_name: string }[];
+  index?: number;
 };
 
 export default function ProjectCard({
@@ -19,79 +19,58 @@ export default function ProjectCard({
   liveLink,
   toolsUsed,
   githubLink,
+  index = 0,
 }: ProjectCardProps) {
+  const isReversed = index % 2 === 1;
+
   return (
-    <div
-      onClick={() => {
-        window.open(`${liveLink}`, "_blank");
-      }}
-      className={styles.wrapper}
+    <article
+      className={`${styles.wrapper} ${isReversed ? styles.reversed : ""}`}
     >
-      <div className={styles.card_container}>
-        <div className={styles.details}>
-          <p className={styles.featured}>Featured Project</p>
-          <h2 className={styles.header}>{projectName}</h2>
-          <div className={styles.about_project}>
-            <p className={styles.about_project_text}>{projectDetails}</p>
-          </div>
-        </div>
-        <div className={styles.image_container}>
-          <img
-            className={styles.project_image}
-            src={`/images/project-images/${projectSrc}`}
-            alt="image"
-          />
-        </div>
+      <div className={styles.image_container}>
+        <img
+          className={styles.project_image}
+          src={`/images/project-images/${projectSrc}`}
+          alt={projectName}
+        />
       </div>
-      <div className={styles.tools_redirect_container}>
-        <div className={styles.tools_used}>
-          {toolsUsed.map((tool, index) => (
-            <div key={index} className={styles.tool_item}>
-             {tool.tool_img && <img
-                src={tool.tool_img}
-                alt={tool.tool_name}
-                className={`${styles.tools_image}`}
-              />}
-              <p className={styles.tool_name}>{tool.tool_name}</p>
-            </div>
-          ))}
+      <div className={styles.content}>
+        <h3 className={styles.header}>{projectName}</h3>
+        <div className={styles.about_project}>
+          <p className={styles.about_project_text}>{projectDetails}</p>
         </div>
+        {toolsUsed.length > 0 && (
+          <p className={styles.tools_used}>
+            {toolsUsed.map((tool) => tool.tool_name).join("  ·  ")}
+          </p>
+        )}
         <div className={styles.redirect_container}>
-          {githubLink ? (
-            <div
-              onClick={() => {
-                window.open(`${githubLink}`, "_blank");
-              }}
-              className={styles.link_container}
+          {githubLink && (
+            <a
+              href={githubLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.icon_link}
+              aria-label="View source on GitHub"
+              onClick={(e) => e.stopPropagation()}
             >
-              <div className={styles.link_image_container}>
-                <Image
-                  height={15}
-                  width={15}
-                  src="images/socials_svg/github.svg"
-                  alt="github icon"
-                />
-              </div>
-              <p className={styles.link_text}>Github</p>
-            </div>
-          ) : (
-            <p className={styles.private}> Private Repo</p>
+              <FaGithub aria-hidden="true" />
+            </a>
           )}
           {liveLink && (
-            <div
-              onClick={() => {
-                window.open(`${liveLink}`, "_blank");
-              }}
-              className={styles.link_container}
+            <a
+              href={liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.icon_link}
+              aria-label="Open live site"
+              onClick={(e) => e.stopPropagation()}
             >
-              <div className={styles.link_image_container}>
-                <FaExternalLinkAlt className={styles.redirect} />
-              </div>
-              <p className={styles.link_text}>Live</p>
-            </div>
+              <FaExternalLinkAlt aria-hidden="true" />
+            </a>
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }

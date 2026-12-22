@@ -1,45 +1,33 @@
 .skills_container {
-  min-height: 60px;
-  background-color: #2d2341;
-  border-radius: 8px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 5px;
-  border: 1px solid #7b4ae2;
-  transition: all 0.3s ease;
-  padding: 5px;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  min-height: 0;
+
   .skill_name {
-    font-size: 14px;
-    color: #dcdcdc;
+    font-size: 13px;
+    font-weight: 400;
+    color: #b8b8b8;
   }
 
-  &:hover {
-    border: 2px solid #9a6efa;
-    box-shadow: -1px 0px 13px 4px rgb(156, 112, 250, 0.5);
-    transform: scale(1.05);
-  }
   .skills_image {
-    height: 30px;
-    width: 30px;
+    height: 18px;
+    width: 18px;
   }
 }
 
 @media (min-width: 767px) {
   .skills_container {
-    .skills_image {
-      height: 45px;
-      width: 45px;
+    .skill_name {
+      font-size: 14px;
     }
-  }
-}
-
-@media (min-width: 1024) {
-  .skills_container {
 
     .skills_image {
-      height: 65px;
-      width: 65px;
+      height: 20px;
+      width: 20px;
     }
   }
 }

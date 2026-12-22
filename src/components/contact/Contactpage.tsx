@@ -5,15 +5,11 @@ import { FaLinkedin, FaEnvelope, FaGithub } from "react-icons/fa";
 import emailjs from "@emailjs/browser";
 import styles from "./contact.module.scss";
 import { ToastContainer, toast } from "react-toastify";
-import { useMediaQuery } from "@custom-react-hooks/all";
-import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
 import "react-toastify/dist/ReactToastify.css";
 import Footer from "@/components/Footer/Footer";
+import Reveal from "@/components/Reveal/Reveal";
 
 export default function Contactpage() {
-  const isMobile = useMediaQuery("(max-width: 767px)");
-  const threshold = isMobile ? 0.2 : 0.5;
   const {
     register,
     handleSubmit,
@@ -25,24 +21,9 @@ export default function Contactpage() {
     toast.success("Message successfully sent", {});
   };
 
-  const { ref: headerRef, inView: headerInView } = useInView({
-    triggerOnce: true,
-    threshold: threshold,
-  });
-
-  const { ref: formRef, inView: formInView } = useInView({
-    triggerOnce: true,
-    threshold: threshold,
-  });
-
-  const { ref: cardRef, inView: cardInView } = useInView({
-    triggerOnce: true,
-    threshold: threshold,
-  });
-  
   const contactInfo = [
     {
-      cardName: "Linkedin",
+      cardName: "LinkedIn",
       cardText: "El-Pachris Obeng",
       cardIcon: <FaLinkedin className={styles.CardIcon} />,
       cardLink: "https://www.linkedin.com/in/elpachris/",
@@ -77,45 +58,16 @@ export default function Contactpage() {
   return (
     <>
       <section className={styles.main} id="contact">
-        <motion.p
-          ref={headerRef}
-          initial={{ opacity: 0, y: 50 }}
-          animate={headerInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-          transition={{
-            duration: 0.6,
-            ease: "easeOut",
-          }}
-          className={styles.badge}
-        >
-          📞contact me...
-        </motion.p>
+        <Reveal as="h2" className={styles.section_heading}>
+          Contact
+        </Reveal>
 
         <div className={styles.container}>
-          <motion.div
-            ref={cardRef}
-            initial={{
-              opacity: 0,
-              x: isMobile ? 0 : -50,
-              y: isMobile ? 50 : 0,
-            }}
-            animate={
-              cardInView
-                ? { opacity: 1, x: 0, y: 0 }
-                : { opacity: 0, x: isMobile ? 0 : -50, y: isMobile ? 50 : 0 }
-            }
-            transition={{
-              duration: 0.6,
-              ease: "easeOut",
-            }}
-            className={styles.contact_info_container}
-          >
+          <Reveal className={styles.contact_info_container} delay={70}>
             <h2 className={styles.contact_info_header}>Contact Information</h2>
             <p className={styles.contact_info_paragraph}>
-              If you have any questions, thoughts, or simply want to reach out,
-              feel free to use the form. I&apos;m available to assist you with
-              anything you require. Whether you have a specific project in mind,
-              or just fancy a chat, don&apos;t hesitate to reach out. I&apos;m
-              eager to hear from you!
+              Open to full-time roles and freelance projects. Send me a message
+              or reach me on LinkedIn.
             </p>
             <span className={styles.bar}></span>
             <div className={styles.contact_card_container}>
@@ -130,22 +82,9 @@ export default function Contactpage() {
                 </ContactCard>
               ))}
             </div>
-          </motion.div>
+          </Reveal>
 
-          <motion.div
-            ref={formRef}
-            initial={{ opacity: 0, x: isMobile ? 0 : 50, y: isMobile ? 50 : 0 }}
-            animate={
-              formInView
-                ? { opacity: 1, x: 0, y: 0 }
-                : { opacity: 0, x: isMobile ? 0 : 50, y: isMobile ? 50 : 0 }
-            }
-            transition={{
-              duration: 0.6,
-              ease: "easeOut",
-            }}
-            className={styles.contact_form_container}
-          >
+          <Reveal className={styles.contact_form_container} delay={70}>
             <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
               <div className={styles.inputContainer}>
                 <label className={styles.label} htmlFor="name">
@@ -226,7 +165,7 @@ export default function Contactpage() {
                 {isSubmitting ? "Submitting..." : "Submit"}
               </button>
             </form>
-          </motion.div>
+          </Reveal>
         </div>
 
         <ToastContainer

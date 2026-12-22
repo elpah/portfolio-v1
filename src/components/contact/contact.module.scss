@@ -5,17 +5,13 @@
   color: rgb(198, 198, 198);
   margin-top: 50px;
   padding-bottom: 50px;
+  position: relative;
+  isolation: isolate;
 
-  .badge {
-    animation: glow 1s infinite alternate;
-    width: 140px;
-    max-width: 200px;
-    margin-top: 50px;
+  .section_heading {
+    color: #fff;
+    font-size: 25px;
     margin-bottom: 20px;
-    color: #7b4ae2;
-    background-color: #1d142b;
-    padding: 8px;
-    border-radius: 8px;
   }
   .container {
     display: flex;
@@ -114,11 +110,9 @@
           border: none;
           border: 0.3px solid #4e3b59;
           cursor: pointer;
-          transition: all 0.3s ease;
+          transition: background-color 0.3s ease;
           &:hover {
-            font-size: 15px;
             background-color: rgb(42, 4, 65);
-            transform: scale(1.1);
           }
         }
       }
@@ -134,9 +128,9 @@
 @media (min-width: 767px) {
   .main {
     width: 90%;
-    .badge {
-      font-size: 20px;
-      width: auto;
+    .section_heading {
+      font-size: 28px;
+      margin-bottom: 30px;
     }
     .container {
       flex-direction: row;
@@ -190,14 +184,3 @@
   }
 }
 
-@keyframes glow {
-  0% {
-    box-shadow: 0 0 10px rgba(123, 74, 226, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 20px rgba(123, 74, 226, 0.8);
-  }
-  100% {
-    box-shadow: 0 0 10px rgba(123, 74, 226, 0.5);
-  }
-}
