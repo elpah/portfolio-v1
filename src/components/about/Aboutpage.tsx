@@ -16,7 +16,7 @@ export default function Aboutpage() {
               I&apos;m a software engineer with four years of experience
               building web applications and management platforms. My background
               combines a bachelor&apos;s degree in computer engineering from Kharkiv National
-              University of Radio Electronics, systems programming at 42
+              University of Radio Electronics, software engineering at 42
               Wolfsburg, and full-stack JavaScript training at SALT in
               Amsterdam.
             </p>
@@ -38,10 +38,8 @@ export default function Aboutpage() {
               <div className={styles.marker} aria-hidden="true" />
               <dt>Education</dt>
               <dd>BSc Computer Engineering, KhNURE (2022)</dd>
-              <dd>42 Wolfsburg, Systems Programming (2024–2026)</dd>
-              <dd>
-                SALT, Amsterdam, Full-Stack JavaScript Developer (2023)
-              </dd>
+              <dd>Software Engineering, 42 Wolfsburg (2026)</dd>
+              <dd>Full-Stack JavaScript Developer, SALT Amsterdam (2023)</dd>
             </div>
             <div className={styles.fact}>
               <div className={styles.marker} aria-hidden="true" />

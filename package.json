@@ -11,27 +11,27 @@
   "dependencies": {
     "@custom-react-hooks/all": "^1.4.19",
     "@emailjs/browser": "^4.3.3",
-    "framer-motion": "^11.0.8",
-    "next": "^15.0.3",
+    "framer-motion": "^11.18.2",
+    "next": "^15.5.31",
     "node-mailjet": "^3.4.1",
-    "react": "^18",
-    "react-dom": "^18",
-    "react-hook-form": "7.43",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.94.0",
     "react-icons": "^5.0.1",
-    "react-intersection-observer": "^9.8.1",
-    "react-spinners": "^0.13.8",
+    "react-intersection-observer": "^9.16.0",
+    "react-spinners": "^0.18.0",
     "react-toastify": "^10.0.4"
   },
-   "engines": {
+  "engines": {
     "node": "22.x"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/node-mailjet": "^3.3.9",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^8",
-    "eslint-config-next": "14.1.0",
+    "eslint-config-next": "^15.5.31",
     "sass": "^1.71.1",
     "typescript": "^5"
   }
